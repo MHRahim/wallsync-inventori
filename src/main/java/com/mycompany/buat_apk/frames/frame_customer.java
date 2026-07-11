@@ -234,7 +234,6 @@ public class frame_customer extends javax.swing.JFrame {
         phoneField.setText("");
         domisiliField.setText("");
         dobField.setText("");
-        jTable1.clearSelection();
     }
     /**
      * @param args the command line arguments

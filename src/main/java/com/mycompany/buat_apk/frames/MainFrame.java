@@ -72,9 +72,8 @@ public class MainFrame extends JFrame {
     
     public void goTo(String name) {
         if(name.equals("PRODUCT_CREATE")){
-        this.frameProductCreate.loadCategories();
+            this.frameProductCreate.loadCategories();
         }
-
         
         if(name.equals("PRODUCT_LIST")){
             this.frameProductList.loadTableData();
@@ -105,6 +104,7 @@ public class MainFrame extends JFrame {
         
         if(name.equals("PRODUCT_EDIT")) {
             this.frameEditProduk.loadFormData(id);
+            this.frameEditProduk.loadCategories();
         }
         
         if(name.equals("PRODUCT_SALES")) {
