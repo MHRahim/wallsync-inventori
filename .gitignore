@@ -5,6 +5,7 @@
 AGENTS.md
 WORK_LOG.md
 notes.txt
+dependency-reduced-pom.xml
 
 target/
 storage/images/*
