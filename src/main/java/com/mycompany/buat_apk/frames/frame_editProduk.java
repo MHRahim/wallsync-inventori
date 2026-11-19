@@ -4,6 +4,7 @@ package com.mycompany.buat_apk.frames;
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,7 +35,7 @@ public class frame_editProduk extends javax.swing.JFrame {
 
     private String name;
     private String description;
-    private Long price;
+    private BigDecimal price;
     private Long category_id;
 
     private AppContextRegistry context;
@@ -264,7 +265,7 @@ public class frame_editProduk extends javax.swing.JFrame {
         try {
             String priceText = priceField.getText();
 
-            Long price = Long.parseLong(priceText);
+            BigDecimal price = BigDecimal.valueOf(Long.parseLong(priceText));
 
             this.price = price;
         } catch (NumberFormatException e) {

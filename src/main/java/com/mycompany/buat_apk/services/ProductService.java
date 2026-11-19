@@ -1,5 +1,6 @@
 package com.mycompany.buat_apk.services;
 
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.*;
 
@@ -117,7 +118,7 @@ public class ProductService {
         Long productId,
         Long customerId,
         int qty,
-        Long price,
+        BigDecimal price,
         String description,
         Long userId
     ) 
@@ -140,7 +141,7 @@ public class ProductService {
     public void createPurchase(
         Long productId,
         int qty,
-        Long price,
+        BigDecimal price,
         String description,
         Long userId
     ) throws SQLException {

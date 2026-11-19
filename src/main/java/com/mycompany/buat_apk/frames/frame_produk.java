@@ -4,6 +4,7 @@ package com.mycompany.buat_apk.frames;
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,9 +32,9 @@ public class frame_produk extends javax.swing.JFrame {
     private String name;
     private String description;
     private int stock;
-    private Long price;
+    private BigDecimal price;
     private Long category_id;
-    private Long buyingPrice;
+    private BigDecimal buyingPrice;
 
     private AppContextRegistry context;
 
@@ -286,6 +287,7 @@ public class frame_produk extends javax.swing.JFrame {
     private void clearForm() {
         nameField.setText("");
         priceField.setText("");
+        buyingPriceField.setText("");
         stockField.setText("");
         descField.setText("");
 
@@ -296,6 +298,7 @@ public class frame_produk extends javax.swing.JFrame {
         this.category_id = null;
         this.photo = null;
         this.price = null;
+        this.buyingPrice = null;
         this.stock = 0;
     }
 
@@ -335,21 +338,20 @@ public class frame_produk extends javax.swing.JFrame {
             String priceText = priceField.getText();
             String buyingPriceText = buyingPriceField.getText();
 
-            int stock = Integer.parseInt(stockText);
-            Long price = Long.parseLong(priceText);
-            Long buyingPrice = Long.parseLong(buyingPriceText);
+            int stock = Integer.parseInt(stockText.trim());
+            BigDecimal price = new BigDecimal(priceText.trim());
+            BigDecimal buyingPrice = new BigDecimal(buyingPriceText.trim());
 
-            if (stock < 0 || price < 0) {
+            if (stock < 0 || price.signum() < 0 || buyingPrice.signum() < 0) {
                 throw new IllegalArgumentException("Values cannot be negative.");
             }
-
 
             this.stock = stock;
             this.price = price;
             this.buyingPrice = buyingPrice;
         } catch (NumberFormatException e) {
             javax.swing.JOptionPane.showMessageDialog(this, 
-                    "Please enter valid numbers for Stock and Price.", 
+                    "Please enter valid numbers for Stock, Price, and Buying Price.", 
                     "Input Error", 
                     javax.swing.JOptionPane.ERROR_MESSAGE);
 

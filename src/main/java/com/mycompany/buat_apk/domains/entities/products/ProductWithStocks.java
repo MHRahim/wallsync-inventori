@@ -1,6 +1,7 @@
 package com.mycompany.buat_apk.domains.entities.products;
 
 import java.io.File;
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class ProductWithStocks {
@@ -10,11 +11,14 @@ public class ProductWithStocks {
     private String description;
     private Long category_id;
     private Date created_at;
-    private Long price;
+    private BigDecimal price;
+    private BigDecimal buyingPrice;
+    private Integer discount;
+    private String unit;
     private int stocks;
     private String category_name;
 
-    public ProductWithStocks(Long id, String name, String image, String description, Long category_id, Date created_at, Long price, int stocks, String category_name) {
+    public ProductWithStocks(Long id, String name, String image, String description, Long category_id, Date created_at, BigDecimal price, int stocks, String category_name) {
         this.id = id;
         this.name = name;
         this.image = image;
@@ -69,11 +73,11 @@ public class ProductWithStocks {
         this.category_id = category_id;
     }
 
-    public Long getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(Long price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 
@@ -83,6 +87,30 @@ public class ProductWithStocks {
 
     public void setCreated_at(Date created_at) {
         this.created_at = created_at;
+    }
+
+    public BigDecimal getBuyingPrice() {
+        return buyingPrice;
+    }
+
+    public void setBuyingPrice(BigDecimal buyingPrice) {
+        this.buyingPrice = buyingPrice;
+    }
+
+    public Integer getDiscount() {
+        return discount;
+    }
+
+    public void setDiscount(Integer discount) {
+        this.discount = discount;
+    }
+
+    public String getUnit() {
+        return unit;
+    }
+
+    public void setUnit(String unit) {
+        this.unit = unit;
     }
 
     public int getStocks() {

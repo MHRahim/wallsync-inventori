@@ -14,6 +14,7 @@ import com.mycompany.buat_apk.domains.entities.stocks.StockDetailItem;
 import com.mycompany.buat_apk.registry.AppContextRegistry;
 import com.mycompany.buat_apk.registry.ServiceRegistry;
 import com.mycompany.buat_apk.services.ProductService;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 
 public class frame_purchases extends javax.swing.JFrame {
@@ -26,7 +27,7 @@ public class frame_purchases extends javax.swing.JFrame {
     private MainFrame parent;
     private ProductService productService;
     private Long productId;
-    private Long unitPrice;
+    private BigDecimal unitPrice;
     private AppContextRegistry context;
 
     public frame_purchases(MainFrame parent) {
@@ -46,7 +47,7 @@ public class frame_purchases extends javax.swing.JFrame {
         this.unitPrice = details.getPrice();
 
         qtyField.setText("1");
-        priceField.setText(String.valueOf(unitPrice));
+        priceField.setText(unitPrice != null ? unitPrice.toPlainString() : "0");
 
         nameLabel.setText(details.getName());
         stockLabel.setText(details.getStocksString());
@@ -54,11 +55,15 @@ public class frame_purchases extends javax.swing.JFrame {
    
     private void updatePrice() {
         try {
-            int qty = Integer.parseInt(qtyField.getText());
+            int qty = Integer.parseInt(qtyField.getText().trim());
 
-            Long total = unitPrice * qty;
+            if (unitPrice == null) {
+                return;
+            }
 
-            priceField.setText(String.valueOf(total));
+            BigDecimal total = unitPrice.multiply(BigDecimal.valueOf(qty));
+
+            priceField.setText(total.stripTrailingZeros().toPlainString());
 
         } catch (NumberFormatException e) {
         
@@ -245,8 +250,8 @@ public class frame_purchases extends javax.swing.JFrame {
             return;
         }
         try {
-            int qty = Integer.parseInt(qtyField.getText());
-            Long price = Long.parseLong(priceField.getText());
+            int qty = Integer.parseInt(qtyField.getText().trim());
+            BigDecimal price = new BigDecimal(priceField.getText().trim());
             String description = descField.getText();
             
             productService.createPurchase(
@@ -266,6 +271,12 @@ public class frame_purchases extends javax.swing.JFrame {
             priceField.setText("");
             descField.setText("");
 
+        }
+        catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Please enter valid numbers for Quantity and Price."
+            );
         }
         catch (SQLException e) {
             e.printStackTrace();

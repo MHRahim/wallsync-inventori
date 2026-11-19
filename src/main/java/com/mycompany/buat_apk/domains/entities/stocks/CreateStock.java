@@ -1,11 +1,13 @@
- package com.mycompany.buat_apk.domains.entities.stocks;
+package com.mycompany.buat_apk.domains.entities.stocks;
 
- public class CreateStock {
+import java.math.BigDecimal;
+
+public class CreateStock {
     private Long user_id;
     private Long productId;
     private Long customerId = null;
     private int quantity;
-    private Long price = null;
+    private BigDecimal price = null;
     private String description;
 
     public CreateStock(Long user_id, Long productId, int quantity) {
@@ -49,11 +51,11 @@
         this.quantity = quantity;
     }
 
-    public Long getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(Long price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
     

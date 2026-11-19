@@ -1,5 +1,6 @@
 package com.mycompany.buat_apk.domains.entities.products;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class Product {
@@ -9,9 +10,12 @@ public class Product {
     private String description;
     private Long category_id;
     private Date created_at;
-    private Long price;
+    private BigDecimal price;
+    private BigDecimal buyingPrice;
+    private Integer discount;
+    private String unit;
 
-    public Product(Long id, String name, String image, String description, Long category_id, Date created_at, Long price) {
+    public Product(Long id, String name, String image, String description, Long category_id, Date created_at, BigDecimal price) {
         this.id = id;
         this.name = name;
         this.image = image;
@@ -64,11 +68,11 @@ public class Product {
         this.category_id = category_id;
     }
 
-    public Long getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(Long price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 
@@ -78,5 +82,29 @@ public class Product {
 
     public void setCreated_at(Date created_at) {
         this.created_at = created_at;
+    }
+
+    public BigDecimal getBuyingPrice() {
+        return buyingPrice;
+    }
+
+    public void setBuyingPrice(BigDecimal buyingPrice) {
+        this.buyingPrice = buyingPrice;
+    }
+
+    public Integer getDiscount() {
+        return discount;
+    }
+
+    public void setDiscount(Integer discount) {
+        this.discount = discount;
+    }
+
+    public String getUnit() {
+        return unit;
+    }
+
+    public void setUnit(String unit) {
+        this.unit = unit;
     }
 }

@@ -31,7 +31,7 @@ public class ProductRepo implements ProductRepository {
         stmt.setString(2, c.getImage());
         stmt.setString(3, c.getDescription());
         stmt.setLong(4, c.getCategoryId());
-        stmt.setLong(5, c.getPrice());
+        stmt.setBigDecimal(5, c.getPrice());
 
         int affectedRows = stmt.executeUpdate();
         System.out.println("Product " + c.getName() + " created successfully");
@@ -67,7 +67,7 @@ public class ProductRepo implements ProductRepository {
                     rs.getString("description"),
                     rs.getLong("category_id"),
                     rs.getTimestamp("created_at"),
-                    rs.getLong("price")
+                    rs.getBigDecimal("price")
                 );
                 products.add(product);
             }
@@ -96,7 +96,7 @@ public class ProductRepo implements ProductRepository {
                         rs.getString("description"),
                         rs.getLong("category_id"),
                         rs.getTimestamp("created_at"),
-                        rs.getLong("price"),
+                        rs.getBigDecimal("price"),
                         rs.getInt("total_stock"),
                         rs.getString("cname")
                         );
@@ -129,7 +129,7 @@ public class ProductRepo implements ProductRepository {
                             rs.getString("description"),
                             rs.getLong("category_id"),
                             rs.getTimestamp("created_at"),
-                            rs.getLong("price"),
+                            rs.getBigDecimal("price"),
                             rs.getInt("total_stock"),
                             rs.getString("cname")
                             );
@@ -187,7 +187,7 @@ public class ProductRepo implements ProductRepository {
                         details.setName(rs.getString("name"));
                         details.setImage(rs.getString("image"));
                         details.setDescription(rs.getString("description"));
-                        details.setPrice(rs.getLong("price"));
+                        details.setPrice(rs.getBigDecimal("price"));
                         details.setCreatedAt(rs.getTimestamp("created_at"));
                         details.setCategoryId(rs.getLong("category_id"));
                         details.setCategoryName(rs.getString("category_name"));
@@ -208,7 +208,7 @@ public class ProductRepo implements ProductRepository {
                                     rs.getLong("product_id"),
                                     rs.getLong("customer_id"),
                                     rs.getInt("quantity"),
-                                    rs.getLong("price"),
+                                    rs.getBigDecimal("price"),
                                     rs.getDate("created_at"),
                                     rs.getLong("user_id")
                                     );
@@ -237,7 +237,7 @@ public class ProductRepo implements ProductRepository {
             pstmt.setString(1, data.getName());
             pstmt.setString(2, data.getImage());
             pstmt.setString(3, data.getDescription());
-            pstmt.setLong(4, data.getPrice());
+            pstmt.setBigDecimal(4, data.getPrice());
             pstmt.setLong(5, data.getCategoryId());
             pstmt.setLong(6, id);
 
@@ -301,7 +301,7 @@ public class ProductRepo implements ProductRepository {
             );
 
             product.setPrice(
-                rs.getLong("price")
+                rs.getBigDecimal("price")
             );
 
             product.setCreated_at(

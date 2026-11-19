@@ -1,13 +1,15 @@
 package com.mycompany.buat_apk.domains.entities.stocks;
 
+import java.math.BigDecimal;
+
 public class ProductTransactionSummary {
     private final long productId;
     private final String productName;
     private final int currentStock;
-    private final long moneyIn;
-    private final long moneyOut;
+    private final BigDecimal moneyIn;
+    private final BigDecimal moneyOut;
 
-    public ProductTransactionSummary(long productId, String productName, int currentStock, long moneyIn, long moneyOut) {
+    public ProductTransactionSummary(long productId, String productName, int currentStock, BigDecimal moneyIn, BigDecimal moneyOut) {
         this.productId = productId;
         this.productName = productName;
         this.currentStock = currentStock;
@@ -27,15 +29,16 @@ public class ProductTransactionSummary {
         return currentStock;
     }
 
-    public long getMoneyIn() {
+    public BigDecimal getMoneyIn() {
         return moneyIn;
     }
 
-    public long getMoneyOut() {
+    public BigDecimal getMoneyOut() {
         return moneyOut;
     }
 
-    public long getNet() {
-        return moneyIn - moneyOut;
+    public BigDecimal getNet() {
+        if (moneyIn == null || moneyOut == null) return null;
+        return moneyIn.subtract(moneyOut);
     }
 }

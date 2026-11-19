@@ -1,6 +1,8 @@
 package com.mycompany.buat_apk.domains.entities.stocks;
 
+import java.math.BigDecimal;
 import java.sql.Date;
+import java.text.NumberFormat;
 import java.util.Locale;
 
 public class Stock {
@@ -9,10 +11,10 @@ public class Stock {
     private Long customerId = null;
     private Long userId;
     private int quantity;
-    private Long price = null;
+    private BigDecimal price = null;
     private Date createdAt;
 
-    public Stock(Long id, Long productId, Long customerId, int quantity, Long price, Date createdAt, Long userId) {
+    public Stock(Long id, Long productId, Long customerId, int quantity, BigDecimal price, Date createdAt, Long userId) {
         this.id = id;
         this.userId = userId;
         this.productId = productId;
@@ -62,16 +64,18 @@ public class Stock {
         this.quantity = quantity;
     }
 
-    public Long getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
     public String getRpPrice() {
-        String priceString = String.valueOf(this.price);
-        return "Rp. " + String.format(Locale.of("id", "ID"), "%,d", priceString);
+        if (price == null) return "-";
+        Locale localeID = Locale.of("id", "ID");
+        NumberFormat rupiahFormat = NumberFormat.getCurrencyInstance(localeID);
+        return rupiahFormat.format(price);
     }
 
-    public void setPrice(Long price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 

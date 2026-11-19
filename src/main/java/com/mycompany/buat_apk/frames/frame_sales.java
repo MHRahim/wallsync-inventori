@@ -4,6 +4,8 @@
  */
 package com.mycompany.buat_apk.frames;
 
+import java.math.BigDecimal;
+
 /**
  *
  * @author DANDY
@@ -29,7 +31,7 @@ public class frame_sales extends javax.swing.JFrame {
     private Long productId;
     private CustomerService customerService;
     private Customer selectedCustomer;
-    private Long unitPrice;
+    private BigDecimal unitPrice;
     private AppContextRegistry context;
 
     public frame_sales(MainFrame parent) {
@@ -50,7 +52,7 @@ public class frame_sales extends javax.swing.JFrame {
         this.unitPrice = details.getPrice();
 
         qtyField.setText("1");
-        priceField.setText(String.valueOf(unitPrice));
+        priceField.setText(unitPrice != null ? unitPrice.toPlainString() : "0");
 
         nameLabel.setText(details.getName());
         stockLabel.setText(details.getStocksString());
@@ -116,11 +118,15 @@ public class frame_sales extends javax.swing.JFrame {
     
     private void updatePrice() {
         try {
-            int qty = Integer.parseInt(qtyField.getText());
+            int qty = Integer.parseInt(qtyField.getText().trim());
 
-            Long total = unitPrice * qty;
+            if (unitPrice == null) {
+                return;
+            }
 
-            priceField.setText(String.valueOf(total));
+            BigDecimal total = unitPrice.multiply(BigDecimal.valueOf(qty));
+
+            priceField.setText(total.stripTrailingZeros().toPlainString());
 
         } catch (NumberFormatException e) {
         
@@ -393,8 +399,8 @@ public class frame_sales extends javax.swing.JFrame {
         
         try {
 
-            int qty = Integer.parseInt(qtyField.getText());
-            Long price = Long.parseLong(priceField.getText());
+            int qty = Integer.parseInt(qtyField.getText().trim());
+            BigDecimal price = new BigDecimal(priceField.getText().trim());
 
             String description = descField.getText();
 

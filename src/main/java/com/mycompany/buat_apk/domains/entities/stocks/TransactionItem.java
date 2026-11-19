@@ -4,6 +4,8 @@
  */
 package com.mycompany.buat_apk.domains.entities.stocks;
 
+import java.math.BigDecimal;
+
 /**
  *
  * @author DANDY
@@ -14,7 +16,7 @@ public class TransactionItem {
     private String productName;
     private String customerName;
     private int quantity;
-    private Long price;
+    private BigDecimal price;
     private String description;
     private String createdAt;
 
@@ -34,7 +36,7 @@ public class TransactionItem {
         return quantity;
     }
 
-    public Long getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
@@ -62,7 +64,7 @@ public class TransactionItem {
         this.quantity = quantity;
     }
 
-    public void setPrice(Long price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 

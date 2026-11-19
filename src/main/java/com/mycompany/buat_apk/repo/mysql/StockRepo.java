@@ -1,5 +1,6 @@
 package com.mycompany.buat_apk.repo.mysql;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -26,7 +27,7 @@ public class StockRepo implements StockRepository {
 	@Override
 	public CreateStock createStocks(CreateStock s) throws SQLException {
         Long cusId = s.getCustomerId();
-        Long price = s.getPrice();
+        BigDecimal price = s.getPrice();
         String query = "";
         PreparedStatement stmt = null;
 
@@ -52,7 +53,7 @@ public class StockRepo implements StockRepository {
                 stmt.setLong(1, s.getUserId());
                 stmt.setLong(2, s.getProductId());
                 stmt.setLong(3, s.getQuantity());
-                stmt.setLong(4, s.getPrice());
+                stmt.setBigDecimal(4, s.getPrice());
                 stmt.setString(5, s.getDescription());
             }
             else {
@@ -66,7 +67,7 @@ public class StockRepo implements StockRepository {
                 stmt.setLong(1, s.getUserId());
                 stmt.setLong(2, s.getProductId());
                 stmt.setLong(3, s.getQuantity());
-                stmt.setLong(4, s.getPrice());
+                stmt.setBigDecimal(4, s.getPrice());
                 stmt.setLong(5, s.getCustomerId());
                 stmt.setString(6, s.getDescription());
             }
@@ -123,18 +124,17 @@ public class StockRepo implements StockRepository {
 
         ResultSet rs = stmt.executeQuery();
 
-        Map<LocalDate, long[]> buckets = new TreeMap<>();
+        Map<LocalDate, BigDecimal[]> buckets = new TreeMap<>();
         while (rs.next()) {
             int qty = rs.getInt("quantity");
-            long price = rs.getLong("price");
-            if (rs.wasNull()) price = 0L;
+            BigDecimal price = rs.getBigDecimal("price");
+            if (price == null) price = BigDecimal.ZERO;
             LocalDate day = rs.getTimestamp("created_at").toLocalDateTime().toLocalDate();
-            long amount = price;
-            long[] totals = buckets.computeIfAbsent(day, k -> new long[2]);
+            BigDecimal[] totals = buckets.computeIfAbsent(day, k -> new BigDecimal[]{BigDecimal.ZERO, BigDecimal.ZERO});
             if (qty < 0) {
-                totals[0] += amount;
+                totals[0] = totals[0].add(price);
             } else {
-                totals[1] += amount;
+                totals[1] = totals[1].add(price);
             }
         }
 
@@ -142,9 +142,9 @@ public class StockRepo implements StockRepository {
         LocalDate cursor = month.atDay(1);
         LocalDate lastDay = month.atEndOfMonth();
         while (!cursor.isAfter(lastDay)) {
-            long[] totals = buckets.get(cursor);
-            long moneyIn = totals != null ? totals[0] : 0L;
-            long moneyOut = totals != null ? totals[1] : 0L;
+            BigDecimal[] totals = buckets.get(cursor);
+            BigDecimal moneyIn = totals != null ? totals[0] : BigDecimal.ZERO;
+            BigDecimal moneyOut = totals != null ? totals[1] : BigDecimal.ZERO;
             result.add(new DailyTransactionSummary(cursor, moneyIn, moneyOut));
             cursor = cursor.plusDays(1);
         }
@@ -183,8 +183,8 @@ public class StockRepo implements StockRepository {
                 rs.getLong("product_id"),
                 rs.getString("product_name"),
                 rs.getInt("current_stock"),
-                rs.getLong("money_in"),
-                rs.getLong("money_out")
+                rs.getBigDecimal("money_in"),
+                rs.getBigDecimal("money_out")
             ));
         }
         return result;
@@ -231,8 +231,7 @@ public class StockRepo implements StockRepository {
                 rs.getInt("quantity")
             );
             item.setPrice(
-                rs.getLong("price")
-            );
+                rs.getBigDecimal("price"));
             item.setDescription(
                 rs.getString("description")
             );

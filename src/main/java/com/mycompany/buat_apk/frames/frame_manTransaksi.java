@@ -4,6 +4,8 @@
  */
 package com.mycompany.buat_apk.frames;
 
+import java.math.BigDecimal;
+import java.text.NumberFormat;
 /**
  *
  * @author rahim
@@ -398,32 +400,32 @@ public class frame_manTransaksi extends javax.swing.JFrame {
             return;
         }
 
-        long totalSales = 0L;
-        long totalPurchases = 0L;
+        BigDecimal totalSales = BigDecimal.ZERO;
+        BigDecimal totalPurchases = BigDecimal.ZERO;
         int salesCount = 0;
         int purchaseCount = 0;
 
         for (TransactionItem item : data) {
-            Long price = item.getPrice();
-            long p = price != null ? price : 0L;
+            BigDecimal price = item.getPrice();
+            BigDecimal p = price != null ? price : BigDecimal.ZERO;
 
             if (item.getQuantity() < 0) {
                 salesCount++;
-                totalSales += p;
+                totalSales = totalSales.add(p);
             } else {
                 purchaseCount++;
-                totalPurchases += p;
+                totalPurchases = totalPurchases.add(p);
             }
         }
 
+        NumberFormat nf = NumberFormat.getNumberInstance(Locale.of("id", "ID"));
+        nf.setMinimumFractionDigits(0);
+        nf.setMaximumFractionDigits(2);
+
         totalTransactionLabel.setText(String.valueOf(data.size()));
-        totalSalesLabel.setText(
-            "Rp. " + String.format(Locale.of("id", "ID"), "%,d", totalSales)
-        );
+        totalSalesLabel.setText("Rp. " + nf.format(totalSales));
         salesOutboundLabel.setText(salesCount + " outbound");
-        totalPurchaseLabel.setText(
-            "Rp. " + String.format(Locale.of("id", "ID"), "%,d", totalPurchases)
-        );
+        totalPurchaseLabel.setText("Rp. " + nf.format(totalPurchases));
         purchaseInboundLabel.setText(purchaseCount + " inbound");
     }
     /**
