@@ -44,7 +44,7 @@ public class frame_purchases extends javax.swing.JFrame {
 
         ProductDetails details = productService.getProductDetailsWithId(id);
 
-        this.unitPrice = details.getPrice();
+        this.unitPrice = details.getBuyingPrice();
 
         qtyField.setText("1");
         priceField.setText(unitPrice != null ? unitPrice.toPlainString() : "0");

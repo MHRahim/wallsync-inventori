@@ -468,7 +468,11 @@ public class frame_detail extends javax.swing.JFrame {
         String imageAbsPath = details.getImageFile().getAbsolutePath();
 
         nameLabel.setText(details.getName());
-        priceLabel.setText(details.getRPPrice());
+        String priceText = details.getRPPrice();
+        if (details.getDiscount() != null && details.getDiscount() > 0) {
+            priceText = priceText + "  (Disc " + details.getDiscount() + "%)";
+        }
+        priceLabel.setText(priceText);
         descriptionLabel.setText(details.getDescription());
         categoryNameLabel.setText(details.getCategoryName());
         dateLabel.setText(details.getFormattedCreatedDate());

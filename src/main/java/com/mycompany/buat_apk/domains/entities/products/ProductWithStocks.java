@@ -77,6 +77,14 @@ public class ProductWithStocks {
         return price;
     }
 
+    public BigDecimal getEffectivePrice() {
+        if (price == null) return null;
+        if (discount == null || discount <= 0) return price;
+        BigDecimal discountAmount = price.multiply(BigDecimal.valueOf(discount))
+                .divide(BigDecimal.valueOf(100), 2, java.math.RoundingMode.HALF_UP);
+        return price.subtract(discountAmount);
+    }
+
     public void setPrice(BigDecimal price) {
         this.price = price;
     }

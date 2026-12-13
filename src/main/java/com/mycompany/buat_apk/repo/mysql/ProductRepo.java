@@ -86,11 +86,11 @@ public class ProductRepo implements ProductRepository {
     public List<ProductWithStocks> getAllProductsWithStocks() throws SQLException {
         List<ProductWithStocks> products = new ArrayList<>();
 
-        String sql = "SELECT p.id, p.name, p.image, p.description, p.category_id, p.created_at, p.price, c.name AS cname, " +
+        String sql = "SELECT p.id, p.name, p.image, p.description, p.category_id, p.created_at, p.price, p.discount, c.name AS cname, " +
             "COALESCE(SUM(s.quantity), 0) AS total_stock " +
             "FROM products p " +
             "LEFT JOIN stocks s ON p.id = s.product_id INNER JOIN categories c ON p.category_id = c.id " +
-            "GROUP BY p.id, p.name, p.image, p.description, p.category_id, p.created_at, p.price, c.name";
+            "GROUP BY p.id, p.name, p.image, p.description, p.category_id, p.created_at, p.price, p.discount, c.name";
 
         try (PreparedStatement stmt = conn.prepareStatement(sql);
                 java.sql.ResultSet rs = stmt.executeQuery()) {
@@ -107,6 +107,8 @@ public class ProductRepo implements ProductRepository {
                         rs.getInt("total_stock"),
                         rs.getString("cname")
                         );
+                int discount = rs.getInt("discount");
+                product.setDiscount(rs.wasNull() ? null : discount);
                 products.add(product);
             }
                 }
@@ -117,12 +119,12 @@ public class ProductRepo implements ProductRepository {
     public List<ProductWithStocks> getProductsByCategory(Long categoryId) throws SQLException {
         List<ProductWithStocks> products = new ArrayList<>();
 
-        String sql = "SELECT p.id, p.name, p.image, p.description, p.category_id, p.created_at, p.price, c.name AS cname, " +
+        String sql = "SELECT p.id, p.name, p.image, p.description, p.category_id, p.created_at, p.price, p.discount, c.name AS cname, " +
             "COALESCE(SUM(s.quantity), 0) AS total_stock " +
             "FROM products p " +
             "LEFT JOIN stocks s ON p.id = s.product_id INNER JOIN categories c ON p.category_id = c.id " +
             "WHERE p.category_id = ? " +
-            "GROUP BY p.id, p.name, p.image, p.description, p.category_id, p.created_at, p.price, c.name";
+            "GROUP BY p.id, p.name, p.image, p.description, p.category_id, p.created_at, p.price, p.discount, c.name";
 
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setLong(1, categoryId);
@@ -140,6 +142,8 @@ public class ProductRepo implements ProductRepository {
                             rs.getInt("total_stock"),
                             rs.getString("cname")
                             );
+                    int discount = rs.getInt("discount");
+                    product.setDiscount(rs.wasNull() ? null : discount);
                     products.add(product);
                 }
             }
@@ -321,6 +325,9 @@ public class ProductRepo implements ProductRepository {
             product.setPrice(
                 rs.getBigDecimal("price")
             );
+
+            int discount = rs.getInt("discount");
+            product.setDiscount(rs.wasNull() ? null : discount);
 
             product.setCreated_at(
                 rs.getTimestamp("created_at")

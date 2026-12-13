@@ -29,7 +29,14 @@ public class ProductTableModel extends AbstractTableModel {
         return switch (col) {
             case 0 -> p.getName();
             case 1 -> p.getCategoryName();
-            case 2 -> p.getPrice();
+            case 2 -> {
+                java.math.BigDecimal effective = p.getEffectivePrice();
+                String priceText = effective != null ? effective.stripTrailingZeros().toPlainString() : "0";
+                if (p.getDiscount() != null && p.getDiscount() > 0) {
+                    yield priceText + " (-" + p.getDiscount() + "%)";
+                }
+                yield priceText;
+            }
             case 3 -> p.getStocks();
             case 4 -> p.getStocks() < 5 ? "Low Stock" : "In stock";
             case 5 -> "View";

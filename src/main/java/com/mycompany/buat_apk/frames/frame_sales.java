@@ -49,7 +49,7 @@ public class frame_sales extends javax.swing.JFrame {
 
         ProductDetails details = productService.getProductDetailsWithId(id);
 
-        this.unitPrice = details.getPrice();
+        this.unitPrice = details.getEffectivePrice();
 
         qtyField.setText("1");
         priceField.setText(unitPrice != null ? unitPrice.toPlainString() : "0");
