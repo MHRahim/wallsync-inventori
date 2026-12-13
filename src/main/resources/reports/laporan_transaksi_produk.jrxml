@@ -17,20 +17,20 @@
 
     <field name="productName" class="java.lang.String"/>
     <field name="currentStock" class="java.lang.Integer"/>
-    <field name="moneyIn" class="java.lang.Long"/>
-    <field name="moneyOut" class="java.lang.Long"/>
+    <field name="moneyIn" class="java.math.BigDecimal"/>
+    <field name="moneyOut" class="java.math.BigDecimal"/>
 
     <variable name="totalStock" class="java.lang.Integer" calculation="Sum">
         <variableExpression><![CDATA[$F{currentStock}]]></variableExpression>
     </variable>
-    <variable name="totalIn" class="java.lang.Long" calculation="Sum">
+    <variable name="totalIn" class="java.math.BigDecimal" calculation="Sum">
         <variableExpression><![CDATA[$F{moneyIn}]]></variableExpression>
     </variable>
-    <variable name="totalOut" class="java.lang.Long" calculation="Sum">
+    <variable name="totalOut" class="java.math.BigDecimal" calculation="Sum">
         <variableExpression><![CDATA[$F{moneyOut}]]></variableExpression>
     </variable>
-    <variable name="totalNet" class="java.lang.Long" calculation="Sum">
-        <variableExpression><![CDATA[$F{moneyIn} - $F{moneyOut}]]></variableExpression>
+    <variable name="totalNet" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{moneyIn}.subtract($F{moneyOut})]]></variableExpression>
     </variable>
 
     <title>
@@ -147,7 +147,7 @@
                 <textElement textAlignment="Right" verticalAlignment="Middle">
                     <font size="8"/>
                 </textElement>
-                <textFieldExpression><![CDATA[$F{moneyIn} - $F{moneyOut}]]></textFieldExpression>
+                <textFieldExpression><![CDATA[$F{moneyIn}.subtract($F{moneyOut})]]></textFieldExpression>
             </textField>
         </band>
     </detail>

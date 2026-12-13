@@ -16,17 +16,17 @@
     <parameter name="periode" class="java.lang.String"/>
 
     <field name="dayLabel" class="java.lang.String"/>
-    <field name="moneyIn" class="java.lang.Long"/>
-    <field name="moneyOut" class="java.lang.Long"/>
+    <field name="moneyIn" class="java.math.BigDecimal"/>
+    <field name="moneyOut" class="java.math.BigDecimal"/>
 
-    <variable name="totalIn" class="java.lang.Long" calculation="Sum">
+    <variable name="totalIn" class="java.math.BigDecimal" calculation="Sum">
         <variableExpression><![CDATA[$F{moneyIn}]]></variableExpression>
     </variable>
-    <variable name="totalOut" class="java.lang.Long" calculation="Sum">
+    <variable name="totalOut" class="java.math.BigDecimal" calculation="Sum">
         <variableExpression><![CDATA[$F{moneyOut}]]></variableExpression>
     </variable>
-    <variable name="totalNet" class="java.lang.Long" calculation="Sum">
-        <variableExpression><![CDATA[$F{moneyIn} - $F{moneyOut}]]></variableExpression>
+    <variable name="totalNet" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{moneyIn}.subtract($F{moneyOut})]]></variableExpression>
     </variable>
 
     <title>
@@ -117,7 +117,7 @@
             <textField pattern="Rp #,##0">
                 <reportElement x="390" y="0" width="135" height="20"/>
                 <textElement textAlignment="Right" verticalAlignment="Middle"/>
-                <textFieldExpression><![CDATA[$F{moneyIn} - $F{moneyOut}]]></textFieldExpression>
+                <textFieldExpression><![CDATA[$F{moneyIn}.subtract($F{moneyOut})]]></textFieldExpression>
             </textField>
         </band>
     </detail>
