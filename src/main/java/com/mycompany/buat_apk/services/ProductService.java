@@ -23,6 +23,7 @@ public class ProductService {
 	}
 
 	public CreateProduct createProduct(Long userId, CreateProduct data) {
+
         //create the product
         Long productId = null;
         try {

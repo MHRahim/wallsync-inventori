@@ -36,6 +36,7 @@ public class frame_editProduk extends javax.swing.JFrame {
     private String name;
     private String description;
     private BigDecimal price;
+    private BigDecimal buyingPrice;
     private Long category_id;
 
     private AppContextRegistry context;
@@ -82,7 +83,11 @@ public class frame_editProduk extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         descField = new javax.swing.JTextArea();
         jLabel6 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        jLabel11 = new javax.swing.JLabel();
         categoryField = new javax.swing.JComboBox<>();
+        unitField = new javax.swing.JTextField();
+        discountField = new javax.swing.JTextField();
         photoField = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
@@ -113,6 +118,12 @@ public class frame_editProduk extends javax.swing.JFrame {
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel6.setText("Category");
+
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel10.setText("Unit");
+
+        jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel11.setText("Discount");
 
         photoField.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
@@ -169,6 +180,14 @@ public class frame_editProduk extends javax.swing.JFrame {
                                 .addComponent(saveButton, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(nameField)
                             .addComponent(priceField)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(unitField, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(18, 18, 18)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(discountField)))
                             .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGap(36, 36, 36))
@@ -199,6 +218,14 @@ public class frame_editProduk extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(priceField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel10)
+                            .addComponent(jLabel11))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(unitField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(discountField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
                         .addComponent(jLabel5)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -220,6 +247,8 @@ public class frame_editProduk extends javax.swing.JFrame {
     private void clearForm() {
         nameField.setText("");
         priceField.setText("");
+        unitField.setText("");
+        discountField.setText("");
         descField.setText("");
 
         clearImage();
@@ -229,6 +258,7 @@ public class frame_editProduk extends javax.swing.JFrame {
         this.category_id = null;
         this.photo = null;
         this.price = null;
+        this.buyingPrice = null;
     }
 
     private void saveButtonActionPerformed(java.awt.event.ActionEvent evt) {
@@ -262,15 +292,25 @@ public class frame_editProduk extends javax.swing.JFrame {
 
         this.category_id = selectedCategory.id;
 
+        String unit = unitField.getText().trim();
+        Integer discount = null;
         try {
             String priceText = priceField.getText();
+            String discountText = discountField.getText().trim();
 
-            BigDecimal price = BigDecimal.valueOf(Long.parseLong(priceText));
+            BigDecimal price = new BigDecimal(priceText.trim());
+            if (!discountText.isEmpty()) {
+                discount = Integer.valueOf(discountText);
+            }
+
+            if (price.signum() < 0 || (discount != null && discount < 0)) {
+                throw new IllegalArgumentException("Values cannot be negative.");
+            }
 
             this.price = price;
         } catch (NumberFormatException e) {
             javax.swing.JOptionPane.showMessageDialog(this, 
-                    "Please enter valid numbers for Stock and Price.", 
+                    "Please enter valid numbers for Price and Discount.", 
                     "Input Error", 
                     javax.swing.JOptionPane.ERROR_MESSAGE);
 
@@ -318,6 +358,9 @@ public class frame_editProduk extends javax.swing.JFrame {
         updateProductData.setCategoryId(this.category_id);
         updateProductData.setDescription(this.description);
         updateProductData.setPrice(this.price);
+        updateProductData.setBuyingPrice(this.buyingPrice);
+        updateProductData.setDiscount(discount);
+        updateProductData.setUnit(unit);
         
         int confirm = javax.swing.JOptionPane.showConfirmDialog(
             this,
@@ -459,6 +502,9 @@ public class frame_editProduk extends javax.swing.JFrame {
 
         nameField.setText(details.getName());
         priceField.setText(String.valueOf((details.getPrice())));
+        this.buyingPrice = details.getBuyingPrice();
+        unitField.setText(details.getUnit() != null ? details.getUnit() : "");
+        discountField.setText(details.getDiscount() != null ? String.valueOf(details.getDiscount()) : "");
         descField.setText(details.getDescription());
 
         for(int i = 0; i < categoryField.getItemCount(); i++) {
@@ -478,9 +524,12 @@ public class frame_editProduk extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton backButton;
     private javax.swing.JComboBox<ComboCategory> categoryField;
+    private javax.swing.JTextField discountField;
     private javax.swing.JTextArea descField;
     private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel5;
@@ -492,6 +541,7 @@ public class frame_editProduk extends javax.swing.JFrame {
     private javax.swing.JLabel photoField;
     private javax.swing.JTextField priceField;
     private javax.swing.JButton saveButton;
+    private javax.swing.JTextField unitField;
     private javax.swing.JButton uploadFileButton;
     // End of variables declaration//GEN-END:variables
 }

@@ -86,10 +86,8 @@ public class frame_produk extends javax.swing.JFrame {
         categoryField = new javax.swing.JComboBox<>();
         jLabel9 = new javax.swing.JLabel();
         priceField = new javax.swing.JTextField();
-        jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         stockField = new javax.swing.JTextField();
-        unitPriceField = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         descField = new javax.swing.JTextArea();
@@ -135,15 +133,10 @@ public class frame_produk extends javax.swing.JFrame {
         jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel9.setText("Display Price (Rp)");
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel3.setText("Price per unit (Rp)");
-
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel4.setText("Quantity");
 
         stockField.addActionListener(this::stockFieldActionPerformed);
-
-        unitPriceField.addActionListener(this::unitPriceFieldActionPerformed);
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel5.setText("Description");
@@ -198,29 +191,28 @@ public class frame_produk extends javax.swing.JFrame {
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(unitPriceField, javax.swing.GroupLayout.DEFAULT_SIZE, 174, Short.MAX_VALUE)
-                                    .addComponent(UnitFIeld)
-                                    .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                .addGap(24, 24, 24)
+                                    .addComponent(UnitFIeld))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
                                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                             .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
                                             .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE))
                                         .addGap(0, 0, Short.MAX_VALUE))
-                                    .addComponent(DiscField, javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(stockField, javax.swing.GroupLayout.Alignment.TRAILING)))
+                                    .addComponent(DiscField, javax.swing.GroupLayout.Alignment.TRAILING)))
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(priceField, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(26, 26, 26)
-                                        .addComponent(buyingPriceField))
-                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 405, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                        .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGroup(jPanel1Layout.createSequentialGroup()
+                                            .addComponent(priceField, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGap(26, 26, 26)
+                                            .addComponent(buyingPriceField))
+                                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 405, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(stockField, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(0, 0, Short.MAX_VALUE)))))
                 .addGap(35, 35, 35))
         );
@@ -254,16 +246,11 @@ public class frame_produk extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(UnitFIeld, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(DiscField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel3)
-                            .addComponent(jLabel4))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(unitPriceField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(stockField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel4)
+                .addGap(7, 7, 7)
+                .addComponent(stockField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel5)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -271,7 +258,7 @@ public class frame_produk extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cancelButton)
                     .addComponent(saveButton))
-                .addContainerGap(31, Short.MAX_VALUE))
+                .addContainerGap(27, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -327,10 +314,12 @@ public class frame_produk extends javax.swing.JFrame {
 
     private void clearForm() {
         nameField.setText("");
-        unitPriceField.setText("");
         priceField.setText("");
+        buyingPriceField.setText("");
         stockField.setText("");
         descField.setText("");
+        UnitFIeld.setText("");
+        DiscField.setText("");
 
         clearImage();
 
@@ -374,16 +363,22 @@ public class frame_produk extends javax.swing.JFrame {
 
         this.category_id = selectedCategory.id;
 
+        String unit = UnitFIeld.getText().trim();
+        Integer discount = null;
         try {
             String stockText = stockField.getText();
-            String priceText = unitPriceField.getText();
-            String buyingPriceText = priceField.getText();
+            String priceText = priceField.getText();
+            String buyingPriceText = buyingPriceField.getText();
+            String discountText = DiscField.getText().trim();
 
             int stock = Integer.parseInt(stockText.trim());
             BigDecimal price = new BigDecimal(priceText.trim());
             BigDecimal buyingPrice = new BigDecimal(buyingPriceText.trim());
+            if (!discountText.isEmpty()) {
+                discount = Integer.valueOf(discountText);
+            }
 
-            if (stock < 0 || price.signum() < 0 || buyingPrice.signum() < 0) {
+            if (stock < 0 || price.signum() < 0 || buyingPrice.signum() < 0 || (discount != null && discount < 0)) {
                 throw new IllegalArgumentException("Values cannot be negative.");
             }
 
@@ -392,7 +387,7 @@ public class frame_produk extends javax.swing.JFrame {
             this.buyingPrice = buyingPrice;
         } catch (NumberFormatException e) {
             javax.swing.JOptionPane.showMessageDialog(this, 
-                    "Please enter valid numbers for Stock, Price, and Buying Price.", 
+                    "Please enter valid numbers for Stock, Display Price, Buying Price, and Discount.", 
                     "Input Error", 
                     javax.swing.JOptionPane.ERROR_MESSAGE);
 
@@ -439,6 +434,8 @@ public class frame_produk extends javax.swing.JFrame {
         createProductData.setDescription(this.description);
         createProductData.setPrice(this.price);
         createProductData.setBuyingPrice(this.buyingPrice);
+        createProductData.setUnit(unit);
+        createProductData.setDiscount(discount);
 
         System.out.println("name: " + this.name);
         System.out.println("description: " + this.description);
@@ -488,9 +485,6 @@ public class frame_produk extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_categoryFieldActionPerformed
 
-    private void unitPriceFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_unitPriceFieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_unitPriceFieldActionPerformed
 
     private void UnitFIeldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UnitFIeldActionPerformed
         // TODO add your handling code here:
@@ -597,7 +591,6 @@ public class frame_produk extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
@@ -611,7 +604,6 @@ public class frame_produk extends javax.swing.JFrame {
     private javax.swing.JTextField priceField;
     private javax.swing.JButton saveButton;
     private javax.swing.JTextField stockField;
-    private javax.swing.JTextField unitPriceField;
     private javax.swing.JButton uploadFileButton;
     // End of variables declaration//GEN-END:variables
 }

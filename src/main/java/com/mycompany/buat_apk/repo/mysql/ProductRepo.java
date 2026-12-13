@@ -25,13 +25,20 @@ public class ProductRepo implements ProductRepository {
 
 	@Override
 	public Long createProductReturnId(CreateProduct c) throws SQLException {
-        String sql = "INSERT INTO products (name, image, description, category_id, price) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO products (name, image, description, category_id, price, buying_price, discount, unit) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         PreparedStatement stmt = conn.prepareStatement(sql, java.sql.Statement.RETURN_GENERATED_KEYS);
         stmt.setString(1, c.getName());
         stmt.setString(2, c.getImage());
         stmt.setString(3, c.getDescription());
         stmt.setLong(4, c.getCategoryId());
         stmt.setBigDecimal(5, c.getPrice());
+        stmt.setBigDecimal(6, c.getBuyingPrice());
+        if (c.getDiscount() != null) {
+            stmt.setInt(7, c.getDiscount());
+        } else {
+            stmt.setNull(7, java.sql.Types.INTEGER);
+        }
+        stmt.setString(8, c.getUnit());
 
         int affectedRows = stmt.executeUpdate();
         System.out.println("Product " + c.getName() + " created successfully");
@@ -158,7 +165,7 @@ public class ProductRepo implements ProductRepository {
     public ProductDetails getProductDetailById(Long id) throws SQLException {
         String productSql = """
             SELECT 
-            p.id, p.name, p.image, p.description, p.price, p.created_at,
+            p.id, p.name, p.image, p.description, p.price, p.buying_price, p.discount, p.unit, p.created_at,
             c.id AS category_id, c.name AS category_name,
             IFNULL(SUM(s.quantity), 0) AS total_stock
                 FROM products p
@@ -188,6 +195,10 @@ public class ProductRepo implements ProductRepository {
                         details.setImage(rs.getString("image"));
                         details.setDescription(rs.getString("description"));
                         details.setPrice(rs.getBigDecimal("price"));
+                        details.setBuyingPrice(rs.getBigDecimal("buying_price"));
+                        int discount = rs.getInt("discount");
+                        details.setDiscount(rs.wasNull() ? null : discount);
+                        details.setUnit(rs.getString("unit"));
                         details.setCreatedAt(rs.getTimestamp("created_at"));
                         details.setCategoryId(rs.getLong("category_id"));
                         details.setCategoryName(rs.getString("category_name"));
@@ -229,7 +240,7 @@ public class ProductRepo implements ProductRepository {
 
     @Override
     public void updateProduct(Long id, UpdateProduct data) throws SQLException {
-        String sql = "UPDATE products SET name = ?, image = ?, description = ?, price = ?, category_id = ? WHERE id = ?";
+        String sql = "UPDATE products SET name = ?, image = ?, description = ?, price = ?, buying_price = ?, discount = ?, unit = ?, category_id = ? WHERE id = ?";
 
         try (Connection conn = DbConnection.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -238,8 +249,15 @@ public class ProductRepo implements ProductRepository {
             pstmt.setString(2, data.getImage());
             pstmt.setString(3, data.getDescription());
             pstmt.setBigDecimal(4, data.getPrice());
-            pstmt.setLong(5, data.getCategoryId());
-            pstmt.setLong(6, id);
+            pstmt.setBigDecimal(5, data.getBuyingPrice());
+            if (data.getDiscount() != null) {
+                pstmt.setInt(6, data.getDiscount());
+            } else {
+                pstmt.setNull(6, java.sql.Types.INTEGER);
+            }
+            pstmt.setString(7, data.getUnit());
+            pstmt.setLong(8, data.getCategoryId());
+            pstmt.setLong(9, id);
 
             int rowsAffected = pstmt.executeUpdate();
 
