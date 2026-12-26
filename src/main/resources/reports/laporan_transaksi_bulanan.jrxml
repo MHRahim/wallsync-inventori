@@ -30,21 +30,38 @@
     </variable>
 
     <title>
-        <band height="80" splitType="Stretch">
+        <band height="95" splitType="Stretch">
+            <image onErrorType="Blank">
+                <reportElement x="0" y="0" width="65" height="65"/>
+                <imageExpression><![CDATA[Thread.currentThread().getContextClassLoader().getResourceAsStream("logopt.png")]]></imageExpression>
+            </image>
             <staticText>
-                <reportElement x="0" y="10" width="535" height="30"/>
+                <reportElement x="0" y="0" width="535" height="22"/>
                 <textElement textAlignment="Center" verticalAlignment="Middle">
-                    <font size="18" isBold="true"/>
+                    <font size="16" isBold="true"/>
+                </textElement>
+                <text><![CDATA[PT Home Pratama Property]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="24" width="535" height="20"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="13" isBold="true"/>
                 </textElement>
                 <text><![CDATA[Laporan Transaksi Bulanan]]></text>
             </staticText>
             <textField>
-                <reportElement x="0" y="45" width="535" height="20"/>
+                <reportElement x="0" y="46" width="535" height="16"/>
                 <textElement textAlignment="Center" verticalAlignment="Middle">
-                    <font size="12"/>
+                    <font size="9"/>
                 </textElement>
                 <textFieldExpression><![CDATA["Periode: " + $P{periode}]]></textFieldExpression>
             </textField>
+            <line>
+                <reportElement x="0" y="75" width="535" height="1"/>
+                <graphicElement>
+                    <pen lineWidth="1.0"/>
+                </graphicElement>
+            </line>
         </band>
     </title>
 
