@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="laporan_transaksi_kategori"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="535"
+              leftMargin="30"
+              rightMargin="30"
+              topMargin="30"
+              bottomMargin="30"
+              orientation="Portrait"
+              whenNoDataType="AllSectionsNoDetail">
+
+    <parameter name="periode" class="java.lang.String"/>
+
+    <field name="categoryName" class="java.lang.String"/>
+    <field name="moneyIn" class="java.math.BigDecimal"/>
+    <field name="moneyOut" class="java.math.BigDecimal"/>
+
+    <variable name="totalIn" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{moneyIn}]]></variableExpression>
+    </variable>
+    <variable name="totalOut" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{moneyOut}]]></variableExpression>
+    </variable>
+    <variable name="totalNet" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{moneyIn}.subtract($F{moneyOut})]]></variableExpression>
+    </variable>
+
+    <title>
+        <band height="95" splitType="Stretch">
+            <image onErrorType="Blank">
+                <reportElement x="0" y="0" width="65" height="65"/>
+                <imageExpression><![CDATA[Thread.currentThread().getContextClassLoader().getResourceAsStream("logopt.png")]]></imageExpression>
+            </image>
+            <staticText>
+                <reportElement x="0" y="0" width="535" height="22"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="16" isBold="true"/>
+                </textElement>
+                <text><![CDATA[PT Home Pratama Property]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="24" width="535" height="20"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="13" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Laporan Net Per Kategori]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="46" width="535" height="16"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Periode: " + $P{periode}]]></textFieldExpression>
+            </textField>
+            <line>
+                <reportElement x="0" y="75" width="535" height="1"/>
+                <graphicElement>
+                    <pen lineWidth="1.0"/>
+                </graphicElement>
+            </line>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="25">
+            <staticText>
+                <reportElement x="0" y="0" width="150" height="25"/>
+                <box>
+                    <topPen lineWidth="1.0"/>
+                    <bottomPen lineWidth="1.0"/>
+                </box>
+                <textElement verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Kategori]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="150" y="0" width="125" height="25"/>
+                <box>
+                    <topPen lineWidth="1.0"/>
+                    <bottomPen lineWidth="1.0"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Uang Masuk]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="275" y="0" width="125" height="25"/>
+                <box>
+                    <topPen lineWidth="1.0"/>
+                    <bottomPen lineWidth="1.0"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Uang Keluar]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="400" y="0" width="135" height="25"/>
+                <box>
+                    <topPen lineWidth="1.0"/>
+                    <bottomPen lineWidth="1.0"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Saldo]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="20">
+            <textField>
+                <reportElement x="0" y="0" width="150" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{categoryName}]]></textFieldExpression>
+            </textField>
+            <textField pattern="Rp #,##0">
+                <reportElement x="150" y="0" width="125" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{moneyIn}]]></textFieldExpression>
+            </textField>
+            <textField pattern="Rp #,##0">
+                <reportElement x="275" y="0" width="125" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{moneyOut}]]></textFieldExpression>
+            </textField>
+            <textField pattern="Rp #,##0">
+                <reportElement x="400" y="0" width="135" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{moneyIn}.subtract($F{moneyOut})]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <summary>
+        <band height="90">
+            <staticText>
+                <reportElement x="0" y="10" width="150" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[TOTAL]]></text>
+            </staticText>
+            <textField pattern="Rp #,##0">
+                <reportElement x="150" y="10" width="125" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$V{totalIn}]]></textFieldExpression>
+            </textField>
+            <textField pattern="Rp #,##0">
+                <reportElement x="275" y="10" width="125" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$V{totalOut}]]></textFieldExpression>
+            </textField>
+            <textField pattern="Rp #,##0">
+                <reportElement x="400" y="10" width="135" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$V{totalNet}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="305" y="50" width="230" height="14"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <text><![CDATA[Mengetahui,]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="305" y="64" width="230" height="14"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <text><![CDATA[Pemilik Toko]]></text>
+            </staticText>
+        </band>
+    </summary>
+
+</jasperReport>

@@ -12,6 +12,7 @@ import java.util.*;
 import java.sql.SQLException;
 import java.time.YearMonth;
 
+import com.mycompany.buat_apk.domains.entities.stocks.CategoryTransactionSummary;
 import com.mycompany.buat_apk.domains.entities.stocks.DailyTransactionSummary;
 import com.mycompany.buat_apk.domains.entities.stocks.ProductTransactionSummary;
 import com.mycompany.buat_apk.domains.entities.stocks.TransactionItem;
@@ -52,6 +53,17 @@ public class StockService {
 
         try {
             return stockRepo.getProductSummaryByMonth(month);
+        }
+        catch(SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public List<CategoryTransactionSummary> getCategorySummaryByMonth(YearMonth month) {
+
+        try {
+            return stockRepo.getCategorySummaryByMonth(month);
         }
         catch(SQLException e) {
             e.printStackTrace();

@@ -12,7 +12,7 @@ import java.util.*;
 
 import com.mycompany.buat_apk.domains.entities.stocks.CreateStock;
 import com.mycompany.buat_apk.domains.repositories.StockRepository;
-import com.mysql.cj.xdevapi.PreparableStatement;
+import com.mycompany.buat_apk.domains.entities.stocks.CategoryTransactionSummary;
 import com.mycompany.buat_apk.domains.entities.stocks.DailyTransactionSummary;
 import com.mycompany.buat_apk.domains.entities.stocks.ProductTransactionSummary;
 import com.mycompany.buat_apk.domains.entities.stocks.TransactionItem;
@@ -183,6 +183,42 @@ public class StockRepo implements StockRepository {
                 rs.getLong("product_id"),
                 rs.getString("product_name"),
                 rs.getInt("current_stock"),
+                rs.getBigDecimal("money_in"),
+                rs.getBigDecimal("money_out")
+            ));
+        }
+        return result;
+    }
+
+    @Override
+    public List<CategoryTransactionSummary> getCategorySummaryByMonth(YearMonth month) throws SQLException {
+        String sql =
+            "SELECT c.name AS category_name, " +
+            "COALESCE(SUM(CASE WHEN s.created_at >= ? AND s.created_at < ? AND s.quantity < 0 " +
+            "  THEN COALESCE(s.price, 0) ELSE 0 END), 0) AS money_in, " +
+            "COALESCE(SUM(CASE WHEN s.created_at >= ? AND s.created_at < ? AND s.quantity >= 0 " +
+            "  THEN COALESCE(s.price, 0) ELSE 0 END), 0) AS money_out " +
+            "FROM categories c " +
+            "LEFT JOIN products p ON p.category_id = c.id " +
+            "LEFT JOIN stocks s ON s.product_id = p.id " +
+            "GROUP BY c.id, c.name " +
+            "ORDER BY c.name ASC";
+
+        Timestamp start = Timestamp.valueOf(month.atDay(1).atStartOfDay());
+        Timestamp end = Timestamp.valueOf(month.plusMonths(1).atDay(1).atStartOfDay());
+
+        PreparedStatement stmt = this.makePreperaredStatement(sql);
+        stmt.setTimestamp(1, start);
+        stmt.setTimestamp(2, end);
+        stmt.setTimestamp(3, start);
+        stmt.setTimestamp(4, end);
+
+        ResultSet rs = stmt.executeQuery();
+
+        List<CategoryTransactionSummary> result = new ArrayList<>();
+        while (rs.next()) {
+            result.add(new CategoryTransactionSummary(
+                rs.getString("category_name"),
                 rs.getBigDecimal("money_in"),
                 rs.getBigDecimal("money_out")
             ));

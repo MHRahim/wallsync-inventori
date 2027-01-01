@@ -6,6 +6,7 @@ package com.mycompany.buat_apk.frames;
 
 import com.mycompany.buat_apk.domains.entities.customers.CustomerSummary;
 import com.mycompany.buat_apk.domains.entities.products.ProductWithStocks;
+import com.mycompany.buat_apk.domains.entities.stocks.CategoryTransactionSummary;
 import com.mycompany.buat_apk.domains.entities.stocks.DailyTransactionSummary;
 import com.mycompany.buat_apk.domains.entities.stocks.ProductTransactionSummary;
 import com.mycompany.buat_apk.registry.ServiceRegistry;
@@ -109,15 +110,18 @@ public class frame_print extends javax.swing.JFrame {
         jPanel7 = new javax.swing.JPanel();
         btnLaporanNetProduk = new javax.swing.JButton();
         jLabel8 = new javax.swing.JLabel();
+        jPanel8 = new javax.swing.JPanel();
+        btnLaporanNetKategori = new javax.swing.JButton();
+        jLabel11 = new javax.swing.JLabel();
 
         jLabel1.setText("jLabel1");
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setMaximumSize(new java.awt.Dimension(791, 608));
-        setMinimumSize(new java.awt.Dimension(791, 608));
-        setPreferredSize(new java.awt.Dimension(791, 608));
+        setMaximumSize(new java.awt.Dimension(791, 800));
+        setMinimumSize(new java.awt.Dimension(791, 800));
+        setPreferredSize(new java.awt.Dimension(791, 800));
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
@@ -224,7 +228,7 @@ public class frame_print extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, 255, Short.MAX_VALUE)
+                .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 255, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel5Layout.setVerticalGroup(
@@ -308,6 +312,42 @@ public class frame_print extends javax.swing.JFrame {
                 .addContainerGap(32, Short.MAX_VALUE))
         );
 
+        jPanel8.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel8.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        btnLaporanNetKategori.setBackground(new java.awt.Color(0, 51, 255));
+        btnLaporanNetKategori.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnLaporanNetKategori.setForeground(new java.awt.Color(255, 255, 255));
+        btnLaporanNetKategori.setText("Print");
+        btnLaporanNetKategori.addActionListener(this::btnLaporanNetKategoriActionPerformed);
+
+        jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel11.setText("CATEGORY NET REPORT");
+
+        javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
+        jPanel8.setLayout(jPanel8Layout);
+        jPanel8Layout.setHorizontalGroup(
+            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel8Layout.createSequentialGroup()
+                .addGap(86, 86, 86)
+                .addComponent(btnLaporanNetKategori, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel8Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel11, javax.swing.GroupLayout.DEFAULT_SIZE, 255, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        jPanel8Layout.setVerticalGroup(
+            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel8Layout.createSequentialGroup()
+                .addGap(40, 40, 40)
+                .addComponent(jLabel11)
+                .addGap(18, 18, 18)
+                .addComponent(btnLaporanNetKategori, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(32, Short.MAX_VALUE))
+        );
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -325,7 +365,8 @@ public class frame_print extends javax.swing.JFrame {
                         .addGap(38, 38, 38)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jPanel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -347,6 +388,8 @@ public class frame_print extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(32, 32, 32)
+                .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(70, Short.MAX_VALUE))
         );
 
@@ -512,6 +555,43 @@ public class frame_print extends javax.swing.JFrame {
         }
     }
 
+    private void btnLaporanNetKategoriActionPerformed(java.awt.event.ActionEvent evt) {
+        try {
+            int month = Arrays.asList(MONTHS).indexOf(jComboBox2.getSelectedItem()) + 1;
+            int year = Integer.parseInt((String) jComboBox3.getSelectedItem());
+            YearMonth ym = YearMonth.of(year, month);
+
+            List<CategoryTransactionSummary> data = stockService.getCategorySummaryByMonth(ym);
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("periode",
+                DateTimeFormatter.ofPattern("MMMM yyyy", Locale.of("id", "ID"))
+                    .format(LocalDate.of(year, month, 1)));
+
+            InputStream jrxml = getClass().getResourceAsStream("/reports/laporan_transaksi_kategori.jrxml");
+            if (jrxml == null) {
+                JOptionPane.showMessageDialog(this,
+                    "Template JRXML tidak ditemukan di classpath (/reports/laporan_transaksi_kategori.jrxml)");
+                return;
+            }
+
+            JasperReport report = JasperCompileManager.compileReport(jrxml);
+            JasperPrint print = JasperFillManager.fillReport(report, params,
+                new JRBeanCollectionDataSource(data));
+
+            String fileName = String.format("laporan_transaksi_kategori_%d_%02d.pdf", year, month);
+            String outPath = reportsPath(fileName);
+            JasperExportManager.exportReportToPdfFile(print, outPath);
+            openPdf(outPath);
+
+            JOptionPane.showMessageDialog(this, "PDF tersimpan di:\n" + outPath);
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this,
+                "Gagal export PDF: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
     /**
      * @param args the command line arguments
      */
@@ -541,6 +621,7 @@ public class frame_print extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLaporanCustomer;
+    private javax.swing.JButton btnLaporanNetKategori;
     private javax.swing.JButton btnLaporanNetProduk;
     private javax.swing.JButton btnLaporanNetProduk1;
     private javax.swing.JButton btnLaporanStock;
@@ -549,6 +630,7 @@ public class frame_print extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> jComboBox3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -560,5 +642,6 @@ public class frame_print extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
+    private javax.swing.JPanel jPanel8;
     // End of variables declaration//GEN-END:variables
 }
